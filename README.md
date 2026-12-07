@@ -2,7 +2,7 @@
 
 **The execution layer for autonomous intelligence.**
 
-Orqen is an open-source Python SDK for building agents with bounded model and tool execution. The SDK runs inside your application and exposes provider, tool, and session interfaces. The Next.js site provides a quickstart, a browser calculator running the SDK, and captured execution traces.
+Orqen is an open-source Python SDK for building agents with bounded model and tool execution. The SDK runs inside your application and exposes provider, tool, and session interfaces. The Next.js site provides a quickstart, a browser calculator running the SDK, captured execution traces, and a research library at `/research/`.
 
 ## Install and run
 
@@ -16,6 +16,7 @@ source .venv/bin/activate
 python -m pip install -e .
 python examples/quickstart.py
 python examples/local_tools.py
+python examples/sqlite_session.py
 ```
 
 ```python
