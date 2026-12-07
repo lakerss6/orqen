@@ -79,8 +79,7 @@ class Agent:
         return handler
 
     async def run(self, prompt: str, *, session_id: str | None = None) -> RunResult:
-        if not isinstance(prompt, str) or not prompt.strip() or len(prompt) > self.limits.max_input_chars:
-            raise ValueError("Prompt must be non-empty and within max_input_chars")
+        self._validate_prompt(prompt)
         if session_id is None:
             session_id = uuid4().hex
         if not isinstance(session_id, str) or not re.fullmatch(r"[\w-]{1,128}", session_id):
@@ -104,7 +103,7 @@ class Agent:
                 else:
                     version, history = await asyncio.to_thread(self.store.load, key)
                 history.append(Message("user", prompt))
-                tools = {name: tool for name, tool in self._tools.items() if name in self.allowed_tools}
+                tools = self._permitted_tools()
                 output, usage = await self._execute(history, tools, emit)
             if isinstance(self.store, InMemoryStore):
                 self.store.save(key, version, history)
@@ -130,12 +129,7 @@ class Agent:
         input_tokens = output_tokens = tool_count = 0
         for step in range(1, self.limits.max_steps + 1):
             messages = (*system, *history)
-            size = sum(
-                len(m.content) + sum(len(c.id) + len(c.name) + len(c.arguments) for c in m.calls)
-                for m in messages
-            ) + len(json.dumps(schemas))
-            if size > self.limits.max_context_chars:
-                raise ExecutionLimit("Context character limit exceeded")
+            self._check_context(messages, schemas)
             emit("model.requested", step)
             for attempt in range(self.limits.provider_retries + 1):
                 try:
@@ -147,7 +141,7 @@ class Agent:
                     if attempt == self.limits.provider_retries:
                         raise
                     emit("model.retry", step, detail=str(attempt + 1))
-                    await asyncio.sleep(min(0.1 * 2 ** min(attempt, 6), 5))
+                    await self._backoff(attempt)
             self._validate_reply(reply)
             input_tokens += reply.usage.input_tokens
             output_tokens += reply.usage.output_tokens
@@ -165,6 +159,25 @@ class Agent:
                 result = await self._call_tool(call, tool, step, emit)
                 history.append(Message("tool", result, tool_call_id=call.id))
         raise ExecutionLimit("Step limit exceeded")
+
+    def _permitted_tools(self) -> dict[str, Tool]:
+        return {name: tool for name, tool in self._tools.items() if name in self.allowed_tools}
+
+    def _check_context(self, messages: tuple[Message, ...], schemas: tuple[dict, ...]) -> None:
+        size = sum(
+            len(message.content) + sum(len(call.id) + len(call.name) + len(call.arguments) for call in message.calls)
+            for message in messages
+        ) + len(json.dumps(schemas))
+        if size > self.limits.max_context_chars:
+            raise ExecutionLimit("Context character limit exceeded")
+
+    @staticmethod
+    async def _backoff(attempt: int) -> None:
+        await asyncio.sleep(min(0.1 * 2 ** min(attempt, 6), 5))
+
+    def _validate_prompt(self, prompt: str) -> None:
+        if not isinstance(prompt, str) or not prompt.strip() or len(prompt) > self.limits.max_input_chars:
+            raise ValueError("Prompt must be non-empty and within max_input_chars")
 
     def _validate_reply(self, reply: Reply) -> None:
         if (

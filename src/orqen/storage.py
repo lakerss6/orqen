@@ -13,6 +13,14 @@ if TYPE_CHECKING:
 from .models import Message, SessionConflict, ToolCall
 
 
+def _decode_messages(items: list[dict]) -> list[Message]:
+    return [
+        Message(item["role"], item["content"],
+                tuple(ToolCall(**call) for call in item["calls"]), item["tool_call_id"])
+        for item in items
+    ]
+
+
 class SessionStore(Protocol):
     def load(self, session_id: str) -> tuple[int, list[Message]]: ...
     def save(self, session_id: str, version: int, messages: list[Message]) -> None: ...
@@ -68,12 +76,7 @@ class SQLiteStore:
         if row is None:
             return 0, []
         version, raw = row
-        messages = [
-            Message(item["role"], item["content"],
-                    tuple(ToolCall(**call) for call in item["calls"]), item["tool_call_id"])
-            for item in json.loads(raw)
-        ]
-        return version, messages
+        return version, _decode_messages(json.loads(raw))
 
     def save(self, session_id: str, version: int, messages: list[Message]) -> None:
         raw = json.dumps([asdict(message) for message in messages])
