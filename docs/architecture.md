@@ -34,6 +34,10 @@ Treat model output and tool arguments as untrusted data. Authorize resource acce
 - Toolformer studies training language models to use APIs. Orqen handles runtime concerns such as publishing schemas, validating inputs, and permitting selected tools. [Toolformer](https://arxiv.org/abs/2302.04761)
 - MemGPT studies tiered memory management for LLMs. Orqen exposes an explicit SQLite memory interface and leaves retrieval and context assembly to the application. [MemGPT](https://arxiv.org/abs/2310.08560)
 
+## Local worker recovery
+
+The durable runner holds a per-run OS file lock while it advances a SQLite journal. Model replies are checkpointed before a tool runs. Tool results and the next step are committed together. If the worker dies between a tool's external write and that commit, a replacement can call the tool again with the same invocation key. The destination controls deduplication. The local demo uses a separate SQLite database with a unique key to validate this failure window. See the [SDK recovery guide](sdk.md#resume-an-interrupted-run) for usage and constraints.
+
 ## Future services
 
 The planned FastAPI service owns API authentication and execution routing. PostgreSQL will store shared platform records, and Redis will queue work for isolated workers. The dashboard will use those service interfaces for execution history, logs, workflow inspection, usage, latency, and credential management. These services and MCP integration are future phases.

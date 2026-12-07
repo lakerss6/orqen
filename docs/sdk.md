@@ -55,3 +55,24 @@ Store values are JSON. SQLite operations are synchronous. The agent offloads SQL
 Subscribe to Python logging for `orqen.execution` at INFO. Each record has an `orqen_event` attribute with a run ID, event name, elapsed time, and optional step and tool details. Provider usage is aggregated across successful responses, when supplied.
 
 Handle `ExecutionLimit`, `ProviderError`, and `SessionConflict` at your application boundary. A custom provider can raise `RetryableProviderError` for transient failures. Invalid run inputs raise `ValueError`. Tool failures are returned to the model in-band as sanitized error results.
+
+## Resume an interrupted run
+
+Preserve the generated run ID before starting a worker. A replacement process can use the same directory, agent definition, and revision to call `resume` again.
+
+```python
+from orqen import DurableRunner, SQLiteRunStore
+
+runner = DurableRunner(agent, SQLiteRunStore("runs.sqlite3"), revision="triage-v1")
+run_id = runner.create("Triage the sample ticket")
+result = await runner.resume(run_id)
+trace = runner.store.inspect(run_id)
+```
+
+Each durable run owns a separate conversation and does not write through the agent’s regular session store. The worker journals status, accepted model replies, provider attempt counts, and completed tool results. The total deadline starts on the first claim and continues while the worker is offline. A failed run is terminal. An interrupted or abandoned run can resume within its original limits. A completed run returns its stored result.
+
+This local worker uses POSIX file locks on Linux or macOS. Put the database and its lock directory on a local filesystem and point every worker at the same canonical database path. Keep the lock files in place while any workers can run. `RunBusy` means another worker owns the run. Set a new revision when changing tool behavior, provider settings, or application policies. The runtime also checks the agent name, instructions, limits, and allowed tool schemas before resuming.
+
+For a side-effecting tool, call `current_tool_invocation_id()` inside the handler and pass it to the destination’s idempotency mechanism. A tool may be invoked again if its effect succeeded just before the worker stopped. The runtime commits the completed result and its checkpoint together. Provider attempts reserved before a crash count against the retry budget, even when their responses were lost.
+
+The inspection API shows status and trace metadata. The local SQLite checkpoint contains full messages and tool results so the worker can resume. Restrict access to the database and keep its contents out of public traces.

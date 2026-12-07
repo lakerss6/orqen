@@ -4,6 +4,8 @@
 
 Orqen is an open-source Python SDK for building agents with bounded model and tool execution. The SDK runs inside your application and exposes provider, tool, and session interfaces. The Next.js site provides a quickstart, a browser calculator running the SDK, captured execution traces, and a research library at `/research/`.
 
+![Orqen walkthrough showing worker recovery, live tool permissions, Python examples, and the research library](docs/assets/orqen-walkthrough.gif)
+
 ## Install and run
 
 Python 3.11 or newer is required. Install the SDK from the checkout.
@@ -39,6 +41,16 @@ python examples/openai_agent.py "Summarize the purpose of an agent tool allowlis
 
 The example writes conversation state to `orqen.sqlite3` by default. Set `ORQEN_SQLITE_PATH` to override the location. Never place provider credentials in frontend environment variables or bundles.
 
+## Reproduce worker recovery
+
+On Linux or macOS, run this from the repository root after installation:
+
+```sh
+python examples/recovery_demo.py
+```
+
+The demo uses synthetic support data. It stops a child worker with SIGKILL after the sample destination commits a follow-up but before the run journal saves its tool result. A replacement worker resumes the same run. The destination uses the tool invocation ID as its unique key, so the observed follow-up count stays at one. Use `--crash before-action` to interrupt before the write, or `--json` to print the complete recorded trace.
+
 ## Test the SDK
 
 ```sh
@@ -73,7 +85,7 @@ docker run --rm -p 3000:8080 orqen-web
 | --- | --- | --- |
 | 1 | Available | Landing page, SDK playground with live calculator and recorded output, research links, docs preview, repository structure |
 | 2 | Available | Async Python SDK, typed tools, provider abstraction, bounded execution, SQLite sessions and explicit memory, traces |
-| 3 | Planned | Standalone agent runtime |
+| 3 | Local preview | Recoverable worker with SQLite checkpoints, durable traces, and an idempotent tool example |
 | 4 | Planned | FastAPI API and PostgreSQL persistence |
 | 5 | Planned | Dashboard for agents, executions, live logs, workflows, usage and estimated costs, latency, tools, and API keys |
 | 6 | Planned | MCP integration |
