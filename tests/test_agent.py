@@ -148,3 +148,57 @@ def test_invalid_user_input(prompt):
     agent = Agent("assistant", EchoProvider())
     with pytest.raises(ValueError):
         asyncio.run(agent.run(prompt))
+
+
+@pytest.mark.parametrize("decision", ["approve", "deny", "missing", "error"])
+def test_tool_approval_blocks_execution_until_granted(decision):
+    from orqen import ApprovalRequest, Reply, ToolCall
+
+    entered = asyncio.Event()
+    release = asyncio.Event()
+    invoked = []
+    names = []
+
+    class Provider:
+        async def complete(self, messages, tools, *, max_output_tokens):
+            if messages[-1].role == "tool":
+                return Reply(messages[-1].content)
+            return Reply(calls=(ToolCall("write-1", "write", '{"item":"sample"}'),))
+
+    async def approve(request: ApprovalRequest) -> bool:
+        assert request.tool == "write"
+        assert request.arguments == {"item": "sample"}
+        entered.set()
+        await release.wait()
+        if decision == "error":
+            raise RuntimeError("private credential")
+        return decision == "approve"
+
+    async def scenario():
+        agent = Agent("approval", Provider(), allowed_tools=frozenset({"write"}),
+                      approval_required=frozenset({"write"}), approve=None if decision == "missing" else approve)
+
+        @agent.tool
+        async def write(item: str) -> str:
+            invoked.append(item)
+            return item
+
+        task = asyncio.create_task(agent.run("try", on_event=lambda event: names.append(event.name)))
+        if decision != "missing":
+            await asyncio.wait_for(entered.wait(), 1)
+            assert invoked == []
+            assert "tool.started" not in names
+            release.set()
+        result = await task
+        return result
+
+    result = asyncio.run(scenario())
+    assert "approval.requested" in names
+    if decision == "approve":
+        assert invoked == ["sample"]
+        assert names.index("approval.granted") < names.index("tool.started")
+    else:
+        assert invoked == [] and "tool.started" not in names
+        assert "error" in result.output
+        assert "private credential" not in result.output
+        assert ("approval.failed" if decision == "error" else "approval.denied") in names

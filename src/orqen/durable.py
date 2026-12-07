@@ -38,7 +38,10 @@ class DurableRunner:
         self.revision = revision
 
     def _configuration(self, schemas: tuple[dict, ...]) -> str:
-        config = (self.revision, self.agent.name, self.agent.instructions, asdict(self.agent.limits), schemas)
+        config = (self.revision, self.agent.name, self.agent.instructions,
+                  asdict(self.agent.limits), schemas)
+        if self.agent.approval_required:
+            config = (*config, sorted(self.agent.approval_required))
         return hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest()
 
     def create(self, prompt: str) -> str:

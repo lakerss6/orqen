@@ -1,7 +1,7 @@
 """Data exchanged between the executor, providers, and session stores."""
 
 from dataclasses import dataclass
-from typing import Literal, Protocol, Sequence
+from typing import Literal, Mapping, Protocol, Sequence
 
 
 class OrqenError(Exception):
@@ -29,6 +29,14 @@ class ToolCall:
     id: str
     name: str
     arguments: str
+
+
+@dataclass(frozen=True)
+class ApprovalRequest:
+    """Validated tool request passed to an application's approval policy."""
+
+    tool: str
+    arguments: Mapping[str, object]
 
 
 @dataclass(frozen=True)

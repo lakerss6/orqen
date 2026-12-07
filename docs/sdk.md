@@ -76,3 +76,9 @@ This local worker uses POSIX file locks on Linux or macOS. Put the database and 
 For a side-effecting tool, call `current_tool_invocation_id()` inside the handler and pass it to the destination’s idempotency mechanism. A tool may be invoked again if its effect succeeded just before the worker stopped. The runtime commits the completed result and its checkpoint together. Provider attempts reserved before a crash count against the retry budget, even when their responses were lost.
 
 The inspection API shows status and trace metadata. The local SQLite checkpoint contains full messages and tool results so the worker can resume. Restrict access to the database and keep its contents out of public traces.
+
+## Require human approval for a tool
+
+Set `approval_required` to the subset of tool names that need review and pass an async `approve` policy. The runtime first checks the allowlist and validates the arguments. It then calls the policy with an `ApprovalRequest` and starts the tool only if the policy returns `True`. Missing policies, denied requests, and approval errors produce a sanitized tool error. Waiting for approval uses the run’s overall deadline.
+
+The live support-ticket example waits for a browser decision before creating a sample follow-up. For durable runs, the approval policy may be called again when a tool invocation resumes. Applications that want to reuse a previous decision can store it against `current_tool_invocation_id()`, with their own reviewer identity and policy checks.

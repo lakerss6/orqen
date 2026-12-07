@@ -11,7 +11,7 @@ from typing import Awaitable, Callable
 from uuid import uuid4
 
 from .models import (
-    ExecutionLimit, Message, Provider, ProviderError, Reply, RetryableProviderError,
+    ApprovalRequest, ExecutionLimit, Message, Provider, ProviderError, Reply, RetryableProviderError,
     RunResult, ToolCall, TraceEvent, Usage,
 )
 from .storage import InMemoryStore, SessionStore
@@ -57,6 +57,8 @@ class Agent:
         store: SessionStore | None = None,
         limits: Limits = Limits(),
         allowed_tools: frozenset[str] = frozenset(),
+        approval_required: frozenset[str] = frozenset(),
+        approve: Callable[[ApprovalRequest], Awaitable[bool]] | None = None,
     ) -> None:
         if not isinstance(name, str) or not re.fullmatch(r"[\w-]{1,80}", name):
             raise ValueError("Invalid agent name")
@@ -68,6 +70,8 @@ class Agent:
         self.store = store if store is not None else InMemoryStore()
         self.limits = limits
         self.allowed_tools = frozenset(allowed_tools)
+        self.approval_required = frozenset(approval_required)
+        self.approve = approve
         self._tools: dict[str, Tool] = {}
 
     def tool(self, handler: Callable[..., Awaitable[object]]) -> Callable[..., Awaitable[object]]:
@@ -78,7 +82,10 @@ class Agent:
         self._tools[tool.name] = tool
         return handler
 
-    async def run(self, prompt: str, *, session_id: str | None = None) -> RunResult:
+    async def run(
+        self, prompt: str, *, session_id: str | None = None,
+        on_event: Callable[[TraceEvent], None] | None = None,
+    ) -> RunResult:
         self._validate_prompt(prompt)
         if session_id is None:
             session_id = uuid4().hex
@@ -93,6 +100,8 @@ class Agent:
             event = TraceEvent(run_id, name, (time.monotonic() - started) * 1000, step, tool, detail)
             events.append(event)
             logger.info("%s", event, extra={"orqen_event": event})
+            if on_event is not None:
+                on_event(event)
 
         emit("run.started")
         try:
@@ -214,6 +223,20 @@ class Agent:
         except (ValueError, OverflowError, RecursionError):
             emit("tool.rejected", step, call.name)
             return '{"error":"invalid tool arguments"}'
+
+        if call.name in self.approval_required:
+            emit("approval.requested", step, call.name)
+            try:
+                approved = self.approve is not None and (
+                    await self.approve(ApprovalRequest(call.name, arguments.copy()))
+                ) is True
+            except Exception as error:
+                emit("approval.failed", step, call.name, type(error).__name__)
+                return '{"error":"tool approval failed"}'
+            if not approved:
+                emit("approval.denied", step, call.name)
+                return '{"error":"tool approval denied"}'
+            emit("approval.granted", step, call.name)
 
         emit("tool.started", step, call.name)
         try:
