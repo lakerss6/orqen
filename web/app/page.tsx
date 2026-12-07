@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { github, Icon } from "./site-chrome";
+import { RecoveryWalkthrough } from "./recovery-walkthrough";
 import { LiveDemo } from "./live-demo";
 import { ExecutionTrace } from "./execution-trace";
 import { CodeExample } from "./workbench";
@@ -41,7 +42,7 @@ export default function Home() {
           <div className="hero-copy">
             <p className="eyebrow"><span className="signal" /> OPEN SOURCE · PYTHON SDK</p>
             <h1>Intelligence needs <em>infrastructure.</em></h1>
-            <p className="lede">Build, orchestrate, and execute autonomous agents with a programmable runtime.</p>
+            <p className="lede">Run AI agents you can inspect, control, and recover.</p>
             <div className="actions flex flex-wrap"><a className="button primary" href="#install">Get Started</a><a className="button secondary" href={github}>View GitHub</a></div>
           </div>
           <Architecture />
@@ -60,6 +61,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <RecoveryWalkthrough />
       <section id="playground" className="wrap work-section">
         <div className="section-intro">
           <p className="eyebrow">SDK PLAYGROUND</p>
@@ -116,7 +118,7 @@ python examples/quickstart.py`}</code></pre></article>
       </section>
       <section className="roadmap">
         <div className="wrap roadmap-grid grid">
-          <div><p className="eyebrow"><span className="signal" /> AVAILABLE</p><h2>Python SDK</h2><p>In-process execution, provider adapters, typed tools, SQLite sessions and memory, and structured traces.</p></div>
+          <div><p className="eyebrow"><span className="signal" /> AVAILABLE</p><h2>Python SDK</h2><p>Python execution, provider adapters, scoped tools, SQLite sessions and memory, and a recoverable local worker with structured traces.</p></div>
           <div><p className="eyebrow planned">PLANNED</p><h2>Hosted execution</h2><p>Standalone runtime, FastAPI and PostgreSQL services, developer dashboard, MCP integration, and distributed execution with Redis.</p></div>
         </div>
         <div className="wrap faq">
