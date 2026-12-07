@@ -1,0 +1,10 @@
+{
+  "quickstart": {
+    "source": "\"\"\"Run a local agent without a network connection or API credentials.\"\"\"\n\nimport asyncio\n\nfrom orqen import Agent, EchoProvider\n\n\nasync def main() -> None:\n    agent = Agent(\"hello\", provider=EchoProvider())\n    result = await agent.run(\"Hello, Orqen.\")\n    print(result.output)\n\n\nif __name__ == \"__main__\":\n    asyncio.run(main())\n",
+    "output": "Echo: Hello, Orqen.\n"
+  },
+  "local_tools": {
+    "source": "\"\"\"Execute a typed tool and emit a trace with a deterministic provider.\"\"\"\n\nimport asyncio\nimport json\n\nfrom orqen import Agent, Limits, Reply, RunResult, ToolCall\n\n\nclass LocalProvider:\n    def __init__(self, a: int, b: int) -> None:\n        self.arguments = json.dumps({\"a\": a, \"b\": b})\n\n    async def complete(self, messages, tools, *, max_output_tokens):\n        if messages[-1].role == \"tool\":\n            outcome = json.loads(messages[-1].content)\n            if \"error\" in outcome:\n                return Reply(f\"Tool blocked: {outcome['error']}.\")\n            return Reply(f\"The total is {outcome['result']}.\")\n        return Reply(calls=(ToolCall(\"sum-1\", \"add\", self.arguments),))\n\n\nasync def calculate(a: int, b: int, *, allow_tool: bool = True) -> RunResult:\n    agent = Agent(\n        \"calculator\",\n        LocalProvider(a, b),\n        allowed_tools={\"add\"} if allow_tool else frozenset(),\n        limits=Limits(max_steps=2, max_tool_calls=1),\n    )\n\n    @agent.tool\n    async def add(a: int, b: int) -> int:\n        \"\"\"Add two integers.\"\"\"\n        return a + b\n\n    return await agent.run(f\"Add {a} and {b}.\")\n\n\nasync def main() -> None:\n    result = await calculate(21, 21)\n    for event in result.events:\n        print(f\"{event.name:<18} {event.tool or ''}\".rstrip())\n    print(result.output)\n\n\nif __name__ == \"__main__\":\n    asyncio.run(main())\n",
+    "output": "run.started\nmodel.requested\nmodel.responded\ntool.started       add\ntool.completed     add\nmodel.requested\nmodel.responded\nrun.completed\nThe total is 42.\n"
+  }
+}
