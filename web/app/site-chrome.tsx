@@ -25,7 +25,7 @@ export function SiteHeader() {
         <nav aria-label="Main navigation" className="flex items-center">
           <a href="/#platform">Platform</a>
           <a href="/#docs">Docs</a>
-          <a href="/#playground">Playground</a>
+          <a href="/#playground">Live demo</a>
           <Link href="/research/">Research</Link>
           <a className="nav-github" href={github}>GitHub</a>
         </nav>

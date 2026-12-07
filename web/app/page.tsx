@@ -7,6 +7,7 @@ import { RunInspector, type SupportCase } from "./run-inspector";
 import { LiveDemo } from "./live-demo";
 import { ExecutionTrace } from "./execution-trace";
 import { CodeExample } from "./workbench";
+import recording from "./recovery-recording.json";
 
 const guides = [
   { title: "Quickstart", text: "Install from source and run a local agent without credentials.", href: "#install", icon: "terminal" },
@@ -37,6 +38,45 @@ function Architecture() {
   );
 }
 
+function RunPreview() {
+  const milestones = [
+    { name: "tool.completed", tool: "lookup_account", title: "Account looked up" },
+    { name: "approval.granted", tool: "create_followup", title: "Follow-up approved" },
+    { name: "run.recovered", title: "Worker recovered" },
+    { name: "run.completed", title: "Run completed" },
+  ];
+
+  return (
+    <div className="hero-preview">
+      <div className="hero-preview-bar">
+        <span><Icon name="pulse" /> Execution trace</span>
+        <span className="mono">RECORDED RUN</span>
+      </div>
+      <div className="hero-preview-body">
+        <p className="mono">DEMO-42 / SUPPORT TRIAGE</p>
+        <h2>Broken shipment link</h2>
+        <ol aria-label="Recorded support run milestones">
+          {milestones.flatMap((item) => {
+            const event = recording.events.find((entry) => entry.name === item.name &&
+              (!item.tool || entry.tool === item.tool));
+            return event ? [(
+              <li key={item.name}>
+                <span className="preview-event-dot" aria-hidden="true" />
+                <span>{item.title}<code>{event.name}</code></span>
+                <span className="mono hero-preview-elapsed">{Math.round(event.elapsed_ms)} ms</span>
+              </li>
+            )] : [];
+          })}
+        </ol>
+      </div>
+      <div className="hero-preview-footer">
+        <span>{recording.followups_after_recovery} follow-up recorded</span>
+        <a href="#recovery">Inspect recovery</a>
+      </div>
+    </div>
+  );
+}
+
 export default function Home() {
   const cases: SupportCase[] = JSON.parse(readFileSync(resolve("../examples/support_cases.json"), "utf8"));
   return (
@@ -44,18 +84,20 @@ export default function Home() {
       <section className="hero">
         <div className="wrap hero-layout grid items-center">
           <div className="hero-copy">
-            <p className="eyebrow"><span className="signal" /> OPEN SOURCE · PYTHON SDK</p>
+            <p className="eyebrow hero-kicker"><span className="signal" /> OPEN-SOURCE PYTHON SDK</p>
             <h1>Intelligence needs <em>infrastructure.</em></h1>
-            <p className="lede">Run AI agents you can inspect, control, and recover.</p>
-            <div className="actions flex flex-wrap"><a className="button primary" href="#playground">Try a ticket</a><a className="button secondary" href="#install">Get Started</a></div>
+            <p className="lede">Build AI agents that pause for approval, record their actions, and recover from a worker crash.</p>
+            <div className="actions flex flex-wrap"><a className="button primary" href="#playground">Open the live demo</a><a className="button secondary" href="#install">SDK quickstart</a></div>
+            <p className="hero-status mono"><a href="#availability">Developer preview</a><span aria-hidden="true">·</span> MIT license</p>
           </div>
-          <Architecture />
+          <RunPreview />
         </div>
       </section>
+      <RunInspector cases={cases} />
       <section id="platform" className="platform-section">
         <div className="wrap platform-intro">
-          <p className="eyebrow">THE PLATFORM</p>
-          <div><h2>Give models a controlled way to act.</h2><p>Orqen is an open-source Python SDK for applications that need a model to do more than return text. It runs the loop between your model, your Python functions, and the state your application keeps. Start with the local provider, then connect OpenAI or implement your own adapter without rewriting your tools.</p></div>
+          <div className="section-intro"><p className="eyebrow">THE PLATFORM</p><h2>Give models a controlled way to act.</h2><p>Orqen runs between your model, your Python tools, and the state your application keeps. Start with the local provider, then connect OpenAI or implement your own adapter.</p></div>
+          <Architecture />
         </div>
         <div className="sdk-band" aria-label="SDK capabilities">
           <div className="wrap sdk-grid">
@@ -65,7 +107,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <RunInspector cases={cases} />
       <RecoveryWalkthrough />
       <section id="calculator" className="wrap work-section">
         <div className="section-intro">
@@ -121,9 +162,9 @@ python examples/quickstart.py`}</code></pre></article>
           <Link className="button secondary" href="/research/">Browse research</Link>
         </div>
       </section>
-      <section className="roadmap">
+      <section className="roadmap" id="availability">
         <div className="wrap roadmap-grid grid">
-          <div><p className="eyebrow"><span className="signal" /> AVAILABLE</p><h2>Python SDK</h2><p>Python execution, provider adapters, scoped tools, SQLite sessions and memory, and a recoverable local worker with structured traces.</p></div>
+          <div><p className="eyebrow"><span className="signal" /> DEVELOPER PREVIEW</p><h2>Python SDK and local runner</h2><p>Try tool approval, traces, SQLite sessions, and single-host crash recovery. The current release is intended for evaluation and controlled internal pilots.</p></div>
           <div><p className="eyebrow planned">PLANNED</p><h2>Hosted execution</h2><p>Standalone runtime, FastAPI and PostgreSQL services, developer dashboard, MCP integration, and distributed execution with Redis.</p></div>
         </div>
         <div className="wrap faq">

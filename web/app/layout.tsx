@@ -5,7 +5,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Orqen — The execution layer for autonomous intelligence",
-  description: "Build, orchestrate, and execute autonomous agents with a programmable runtime.",
+  description: "Orqen is an open-source Python SDK for agent tool approvals, execution traces, and recoverable local runs.",
 };
 
 export default function Layout({ children }: { children: ReactNode }) {
