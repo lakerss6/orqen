@@ -1,6 +1,9 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import Link from "next/link";
 import { github, Icon } from "./site-chrome";
 import { RecoveryWalkthrough } from "./recovery-walkthrough";
+import { RunInspector, type SupportCase } from "./run-inspector";
 import { LiveDemo } from "./live-demo";
 import { ExecutionTrace } from "./execution-trace";
 import { CodeExample } from "./workbench";
@@ -35,6 +38,7 @@ function Architecture() {
 }
 
 export default function Home() {
+  const cases: SupportCase[] = JSON.parse(readFileSync(resolve("../examples/support_cases.json"), "utf8"));
   return (
     <main>
       <section className="hero">
@@ -43,7 +47,7 @@ export default function Home() {
             <p className="eyebrow"><span className="signal" /> OPEN SOURCE · PYTHON SDK</p>
             <h1>Intelligence needs <em>infrastructure.</em></h1>
             <p className="lede">Run AI agents you can inspect, control, and recover.</p>
-            <div className="actions flex flex-wrap"><a className="button primary" href="#install">Get Started</a><a className="button secondary" href={github}>View GitHub</a></div>
+            <div className="actions flex flex-wrap"><a className="button primary" href="#playground">Try a ticket</a><a className="button secondary" href="#install">Get Started</a></div>
           </div>
           <Architecture />
         </div>
@@ -61,11 +65,12 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <RunInspector cases={cases} />
       <RecoveryWalkthrough />
-      <section id="playground" className="wrap work-section">
+      <section id="calculator" className="wrap work-section">
         <div className="section-intro">
-          <p className="eyebrow">SDK PLAYGROUND</p>
-          <h2>Run an agent in your browser.</h2>
+          <p className="eyebrow">SDK QUICKSTART</p>
+          <h2>Try the tool allowlist.</h2>
           <p>Add two integers with the Python SDK. Turn off tool access and run again to see how the allowlist responds. The calculator uses a deterministic provider and needs no API key.</p>
         </div>
         <LiveDemo />

@@ -16,4 +16,6 @@
 !src/orqen/*.py
 !examples/
 !examples/local_tools.py
+!examples/support_triage.py
+!examples/support_cases.json
 web/public/orqen-demo.json

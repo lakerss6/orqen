@@ -67,7 +67,7 @@ export const papers = [
     title: "GAIA: a benchmark for General AI Assistants",
     summary: "Tests assistants on real-world questions that require reasoning and tools.",
     connection: "Orqen’s calculator is a small deterministic check that a permitted tool produces the expected result.",
-    href: "/#playground", link: "Try the calculator",
+    href: "/#calculator", link: "Try the calculator",
   },
   {
     id: "2307.16789", category: "Tools", year: 2023, authors: "Yujia Qin et al.",

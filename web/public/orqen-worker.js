@@ -1,21 +1,10 @@
-const runtime = "https://cdn.jsdelivr.net/pyodide/v0.29.4/full/";
+importScripts("orqen-python.js");
+
 let python;
 
 async function initialize() {
-  importScripts(new URL("pyodide.js", runtime).href);
-  const response = await fetch(new URL("orqen-demo.json", self.location.href));
-  if (!response.ok) throw new Error("SDK files unavailable");
-  const [py, files] = await Promise.all([
-    self.loadPyodide({ indexURL: runtime }),
-    response.json(),
-  ]);
-  py.FS.mkdirTree("/orqen_demo/orqen");
-  for (const [name, source] of Object.entries(files)) {
-    py.FS.writeFile(`/orqen_demo/${name}`, source);
-  }
+  const py = await loadOrqenPython();
   py.runPython(`
-import sys
-sys.path.insert(0, "/orqen_demo")
 import json
 from local_tools import calculate
 

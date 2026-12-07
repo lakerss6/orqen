@@ -324,3 +324,29 @@ h1 em { display: block; color: #555; font-style: normal; }
   .recovery-panel { grid-template-columns: minmax(0, 1fr); }
   .recovery-inspector { border-left: 0; border-top: 1px solid var(--line); }
 }
+
+.inspector-section { padding-block: 72px; background: #fff; border-bottom: 1px solid var(--line); }
+.inspector-panel { overflow: hidden; border: 1px solid var(--line); border-radius: 5px; background: #fff; }
+.inspector-body { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+.inspector-ticket, .inspector-trace { min-width: 0; padding: 20px; }
+.inspector-ticket > label { display: block; margin-bottom: 5px; font-size: 13px; font-weight: 600; }
+.inspector-ticket > select { display: block; width: 100%; max-width: 380px; min-height: 42px; padding: 0 12px; background: #fff; color: var(--ink); border: 1px solid #aaa; border-radius: 4px; font: 13px var(--mono); }
+.inspector-ticket > .eyebrow { margin: 17px 0 5px; }
+.inspector-ticket > p:not(.eyebrow), .inspector-footnote { color: var(--muted); }
+.inspector-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 13px; }
+.inspector-actions .button:disabled { cursor: default; }
+.inspector-approval { margin-top: 16px; padding: 14px; border: 1px solid #777; border-radius: 4px; background: #fafafa; }
+.inspector-approval p.mono, .inspector-status p.mono { font-size: 11px; overflow-wrap: anywhere; margin-top: 6px; }
+.inspector-status:not(:empty) { margin-top: 16px; padding-top: 13px; border-top: 1px solid var(--line); }
+.inspector-trace { border-left: 1px solid var(--line); background: #f7f7f7; }
+.inspector-trace > p, .inspector-event p { color: var(--muted); }
+.inspector-trace .recovery-events { padding: 0; max-height: 250px; }
+.inspector-event { margin-top: 11px; padding-top: 11px; border-top: 1px solid var(--line); font-size: 14px; }
+.inspector-footnote { margin-top: 12px; font-size: 14px; }
+.inspector-footnote a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 760px) {
+  .inspector-section { padding-block: 52px; }
+  .inspector-body { grid-template-columns: minmax(0, 1fr); }
+  .inspector-trace { border-left: 0; border-top: 1px solid var(--line); }
+}
+.inspector-record { margin-top: 10px; padding: 9px 11px; border-left: 2px solid var(--ink); background: #f5f5f5; }
