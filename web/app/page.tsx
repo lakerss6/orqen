@@ -7,6 +7,7 @@ import { RunInspector, type SupportCase } from "./run-inspector";
 import { LiveDemo } from "./live-demo";
 import { ExecutionTrace } from "./execution-trace";
 import { CodeExample } from "./workbench";
+import { BeginnerGuide } from "./beginner-guide";
 import recording from "./recovery-recording.json";
 
 const guides = [
@@ -88,11 +89,12 @@ export default function Home() {
             <h1>Intelligence needs <em>infrastructure.</em></h1>
             <p className="lede">Build AI agents that pause for approval, record their actions, and recover from a worker crash.</p>
             <div className="actions flex flex-wrap"><a className="button primary" href="#playground">Open the live demo</a><a className="button secondary" href="#install">SDK quickstart</a></div>
-            <p className="hero-status mono"><a href="#availability">Developer preview</a><span aria-hidden="true">·</span> MIT license</p>
+            <p className="hero-status mono"><a href="#availability">Developer preview</a><span aria-hidden="true">·</span><a href="#start-here">New to agents?</a></p>
           </div>
           <RunPreview />
         </div>
       </section>
+      <BeginnerGuide />
       <RunInspector cases={cases} />
       <section id="platform" className="platform-section">
         <div className="wrap platform-intro">

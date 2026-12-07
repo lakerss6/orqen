@@ -392,3 +392,49 @@ h1 em { display: block; color: #555; font-style: normal; }
 @media (max-width: 360px) {
   .hero h1 { font-size: clamp(35px, 11.5vw, 42px); }
 }
+
+.beginner-section { padding-block: 64px; border-bottom: 1px solid var(--line); background: #fff; }
+.beginner-intro { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 36px; margin-bottom: 25px; }
+.beginner-intro > div:last-child { max-width: 65ch; color: var(--muted); }
+.beginner-intro > div:last-child p + p { margin-top: 9px; }
+.beginner-intro strong { color: var(--ink); }
+.beginner-flow { border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.beginner-flow-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; padding: 15px 19px; border-bottom: 1px solid var(--line); }
+.beginner-flow-heading h3, .beginner-resources h3 { margin: 0; }
+.beginner-flow-heading span { font-size: 11px; color: var(--muted); }
+.beginner-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; padding: 18px; background: #f7f7f6; }
+.beginner-steps li { position: relative; }
+.beginner-steps li:not(:last-child)::after { content: ""; position: absolute; top: 50%; right: -14px; width: 14px; border-top: 1px solid #888; }
+.beginner-steps button { display: flex; align-items: center; gap: 10px; min-height: 66px; width: 100%; height: 100%; padding: 8px 10px; text-align: left; border: 1px solid #d2d2d2; border-radius: 5px; background: #fff; }
+.beginner-steps button:hover { border-color: #777; }
+.beginner-steps button[aria-pressed="true"] { color: #fff; background: var(--ink); border-color: var(--ink); }
+.beginner-step-number { display: grid; place-items: center; width: 24px; height: 24px; flex: 0 0 24px; border: 1px solid currentColor; border-radius: 50%; font-size: 12px; }
+.beginner-steps strong { display: block; font-size: 14px; }
+.beginner-steps small { display: block; color: var(--muted); font-size: 12px; }
+.beginner-steps button[aria-pressed="true"] small { color: #ddd; }
+.beginner-stage { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px 26px; min-height: 145px; padding: 19px; border-top: 1px solid var(--line); }
+.beginner-stage > div:first-child { flex: 1 1 55ch; }
+.beginner-stage h3 { margin-top: 5px; }
+.beginner-stage p:not(.eyebrow) { color: var(--muted); }
+.beginner-stage .beginner-outcome { margin-top: 8px; color: var(--ink); font-weight: 620; }
+.beginner-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.beginner-resources { margin-top: 22px; }
+.beginner-resources ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin-top: 9px; border: 1px solid var(--line); background: var(--line); }
+.beginner-resources li { min-width: 0; }
+.beginner-resources a { display: block; height: 100%; padding: 13px 15px; background: #fff; }
+.beginner-resources a:hover { background: #f7f7f6; }
+.beginner-resources strong { display: block; text-decoration: underline; text-underline-offset: 3px; }
+.beginner-resources span { display: block; margin-top: 3px; color: var(--muted); font-size: 14px; }
+@media (max-width: 760px) {
+  .beginner-section { padding-block: 45px; }
+  .beginner-intro { grid-template-columns: minmax(0, 1fr); gap: 5px; }
+  .beginner-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .beginner-steps li:nth-child(2)::after { display: none; }
+}
+@media (max-width: 440px) {
+  .beginner-resources ul { grid-template-columns: minmax(0, 1fr); }
+  .beginner-steps { gap: 9px; padding: 12px; }
+  .beginner-steps li:not(:last-child)::after { width: 9px; right: -9px; }
+  .beginner-steps button { gap: 6px; padding-inline: 6px; }
+  .beginner-steps strong { font-size: 13px; }
+}

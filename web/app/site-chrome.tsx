@@ -23,7 +23,7 @@ export function SiteHeader() {
       <div className="wrap flex items-center justify-between">
         <Brand />
         <nav aria-label="Main navigation" className="flex items-center">
-          <a href="/#platform">Platform</a>
+          <a href="/#start-here">Start here</a>
           <a href="/#docs">Docs</a>
           <a href="/#playground">Live demo</a>
           <Link href="/research/">Research</Link>
