@@ -2,9 +2,9 @@
 
 **The execution layer for autonomous intelligence.**
 
-Orqen is an open-source Python SDK for building agents with bounded model and tool execution. The SDK runs inside your application and exposes provider, tool, and session interfaces. The Next.js site provides a quickstart, a browser calculator running the SDK, captured execution traces, and a research library at `/research/`.
+Orqen is an open-source Python SDK for building agents with bounded model and tool execution. The SDK runs inside your application and exposes provider, tool, and session interfaces. The Next.js site provides a quickstart, a live support-ticket run inspector with human approval, a browser calculator, captured execution traces, and a research library at `/research/`.
 
-![Mouse walkthrough of Orqen. Open the playground, run the calculator with and without tool permission, inspect the recovery trace, switch code examples, and open the research library.](docs/assets/orqen-walkthrough.gif)
+![Mouse walkthrough of Orqen. Run a sample support ticket, approve and deny a follow-up, inspect worker recovery, and browse the SDK examples and research library.](docs/assets/orqen-walkthrough.gif)
 
 ## Install and run
 
@@ -70,7 +70,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Visit `http://localhost:3000`. Run `pnpm build` for a static export in `web/out`. Both commands bundle the SDK source and calculator example for the browser demo. The first live run downloads Pyodide from jsDelivr. The worker uses the deterministic provider and keeps calculator inputs in the browser.
+Visit `http://localhost:3000`. Run `pnpm build` for a static export in `web/out`. Both commands bundle the SDK source and calculator example for the browser demo. The first live run downloads Pyodide from jsDelivr. The demos use deterministic providers and keep their inputs and sample follow-ups in the browser.
 
 To serve the export in Docker, build from the repository root:
 
