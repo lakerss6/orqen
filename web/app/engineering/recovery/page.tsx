@@ -14,7 +14,7 @@ export default function RecoveryNote() {
       <p>A worker can die after a tool changes the outside world. The runtime needs to recover the conversation and handle the uncertainty around that tool call.</p>
 
       <h2>What the demo does</h2>
-      <p>A deterministic provider uses synthetic support data. The first worker looks up an account, writes a follow-up to a separate SQLite database, then receives SIGKILL before its tool result is checkpointed. A replacement worker resumes the same run and submits the same invocation key. The destination returns the existing record.</p>
+      <p>A deterministic provider uses synthetic support data. The demo command authorizes this sample follow-up. The first worker looks up an account, checks the demo approval policy, writes the follow-up to a separate SQLite database, then receives SIGKILL before its tool result is checkpointed. A replacement worker resumes the same run and submits the same invocation key. The destination returns the existing record.</p>
       <pre><code>python examples/recovery_demo.py</code></pre>
 
       <h2>What Orqen persists</h2>

@@ -11,35 +11,12 @@ from contextlib import closing
 from dataclasses import asdict
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from typing import Sequence
 
-from orqen import (
-    Agent, DurableRunner, Limits, Message, Reply, RetryableProviderError,
-    RunBusy, SQLiteRunStore, ToolCall, current_tool_invocation_id,
-)
+from orqen import ApprovalRequest, DurableRunner, RunBusy, SQLiteRunStore, current_tool_invocation_id
 
-TICKET = "Sample ticket DEMO-42: Birch Books reports a broken shipment link."
+from support_triage import DEFAULT_CASE, ticket_prompt, triage_agent
 
-
-class TriageProvider:
-    def __init__(self) -> None:
-        self.first_request = True
-
-    async def complete(
-        self, messages: Sequence[Message], tools: Sequence[dict], *, max_output_tokens: int
-    ) -> Reply:
-        latest = messages[-1]
-        if latest.role == "user":
-            if self.first_request:
-                self.first_request = False
-                raise RetryableProviderError("Simulated provider outage")
-            return Reply(calls=(ToolCall("account", "lookup_account", '{"account":"Birch Books"}'),))
-        if latest.tool_call_id == "account":
-            account = json.loads(latest.content)["result"]
-            arguments = json.dumps({"ticket": "DEMO-42", "account_id": account["id"]})
-            return Reply(calls=(ToolCall("followup", "create_followup", arguments),))
-        result = json.loads(latest.content)["result"]
-        return Reply(f"Prepared one follow-up for {result['ticket']}.")
+TICKET = ticket_prompt(DEFAULT_CASE)
 
 
 async def _pause_for_crash(armer: str | None, point: str) -> None:
@@ -49,19 +26,6 @@ async def _pause_for_crash(armer: str | None, point: str) -> None:
 
 
 def build_runner(directory: Path, crash_point: str | None = None) -> DurableRunner:
-    agent = Agent(
-        "sample-triage", TriageProvider(),
-        allowed_tools={"lookup_account", "create_followup"},
-        limits=Limits(max_steps=3, max_tool_calls=2, timeout_s=60, tool_timeout_s=20),
-    )
-
-    @agent.tool
-    async def lookup_account(account: str) -> dict:
-        """Look up a synthetic account."""
-        assert account == "Birch Books"
-        return {"id": "sample-account"}
-
-    @agent.tool
     async def create_followup(ticket: str, account_id: str) -> dict:
         """Write one follow-up record for this invocation."""
         await _pause_for_crash(crash_point, "before-action")
@@ -81,7 +45,12 @@ def build_runner(directory: Path, crash_point: str | None = None) -> DurableRunn
         await _pause_for_crash(crash_point, "after-action")
         return {"ticket": ticket}
 
-    return DurableRunner(agent, SQLiteRunStore(directory / "runs.sqlite3"), revision="triage-v1")
+    async def approve_sample(request: ApprovalRequest) -> bool:
+        # Running this CLI authorizes this specific synthetic destination write.
+        return request.arguments == {"ticket": DEFAULT_CASE["id"], "account_id": DEFAULT_CASE["account_id"]}
+
+    agent = triage_agent(DEFAULT_CASE, create_followup, approve_sample, simulate_outage=True, timeout_s=60)
+    return DurableRunner(agent, SQLiteRunStore(directory / "runs.sqlite3"), revision="triage-v2")
 
 
 def worker_command(directory: Path, run_id: str, crash_point: str | None = None) -> list[str]:

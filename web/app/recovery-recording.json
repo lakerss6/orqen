@@ -1,10 +1,10 @@
 {
-  "run_id": "c21dfb63b23c4b2f940d16d6feb260c0",
+  "run_id": "c6f56b220b234b128ddc8b7d90bd7437",
   "status": "completed",
   "output": "Prepared one follow-up for DEMO-42.",
   "events": [
     {
-      "run_id": "c21dfb63b23c4b2f940d16d6feb260c0",
+      "run_id": "c6f56b220b234b128ddc8b7d90bd7437",
       "name": "run.queued",
       "elapsed_ms": 0,
       "step": 0,
@@ -12,183 +12,215 @@
       "detail": null
     },
     {
-      "run_id": "c21dfb63b23c4b2f940d16d6feb260c0",
+      "run_id": "c6f56b220b234b128ddc8b7d90bd7437",
       "name": "run.started",
-      "elapsed_ms": 36.058902740478516,
+      "elapsed_ms": 44.920921325683594,
       "step": 0,
       "tool": null,
       "detail": null
     },
     {
-      "run_id": "c21dfb63b23c4b2f940d16d6feb260c0",
+      "run_id": "c6f56b220b234b128ddc8b7d90bd7437",
       "name": "model.requested",
-      "elapsed_ms": 36.561012268066406,
+      "elapsed_ms": 45.89986801147461,
       "step": 1,
       "tool": null,
       "detail": null
     },
     {
-      "run_id": "c21dfb63b23c4b2f940d16d6feb260c0",
+      "run_id": "c6f56b220b234b128ddc8b7d90bd7437",
       "name": "model.failed",
-      "elapsed_ms": 36.94295883178711,
+      "elapsed_ms": 46.73409461975098,
       "step": 1,
       "tool": null,
       "detail": "RetryableProviderError"
     },
     {
-      "run_id": "c21dfb63b23c4b2f940d16d6feb260c0",
+      "run_id": "c6f56b220b234b128ddc8b7d90bd7437",
       "name": "model.retry",
-      "elapsed_ms": 37.22095489501953,
+      "elapsed_ms": 47.17397689819336,
       "step": 1,
       "tool": null,
       "detail": "1"
     },
     {
-      "run_id": "c21dfb63b23c4b2f940d16d6feb260c0",
+      "run_id": "c6f56b220b234b128ddc8b7d90bd7437",
       "name": "model.requested",
-      "elapsed_ms": 138.59319686889648,
+      "elapsed_ms": 149.4009494781494,
       "step": 1,
       "tool": null,
       "detail": null
     },
     {
-      "run_id": "c21dfb63b23c4b2f940d16d6feb260c0",
+      "run_id": "c6f56b220b234b128ddc8b7d90bd7437",
       "name": "model.responded",
-      "elapsed_ms": 139.25504684448242,
+      "elapsed_ms": 150.90298652648926,
       "step": 1,
       "tool": null,
       "detail": null
     },
     {
-      "run_id": "c21dfb63b23c4b2f940d16d6feb260c0",
+      "run_id": "c6f56b220b234b128ddc8b7d90bd7437",
       "name": "run.checkpointed",
-      "elapsed_ms": 139.25790786743164,
+      "elapsed_ms": 150.90703964233398,
       "step": 1,
       "tool": null,
       "detail": "model"
     },
     {
-      "run_id": "c21dfb63b23c4b2f940d16d6feb260c0",
+      "run_id": "c6f56b220b234b128ddc8b7d90bd7437",
       "name": "tool.started",
-      "elapsed_ms": 140.0001049041748,
+      "elapsed_ms": 152.29511260986328,
       "step": 1,
       "tool": "lookup_account",
       "detail": null
     },
     {
-      "run_id": "c21dfb63b23c4b2f940d16d6feb260c0",
+      "run_id": "c6f56b220b234b128ddc8b7d90bd7437",
       "name": "tool.completed",
-      "elapsed_ms": 140.38419723510742,
+      "elapsed_ms": 152.95100212097168,
       "step": 1,
       "tool": "lookup_account",
       "detail": null
     },
     {
-      "run_id": "c21dfb63b23c4b2f940d16d6feb260c0",
+      "run_id": "c6f56b220b234b128ddc8b7d90bd7437",
       "name": "run.checkpointed",
-      "elapsed_ms": 140.7160758972168,
+      "elapsed_ms": 155.10797500610352,
       "step": 1,
       "tool": "lookup_account",
       "detail": "tool"
     },
     {
-      "run_id": "c21dfb63b23c4b2f940d16d6feb260c0",
+      "run_id": "c6f56b220b234b128ddc8b7d90bd7437",
       "name": "model.requested",
-      "elapsed_ms": 141.21007919311523,
+      "elapsed_ms": 156.29100799560547,
       "step": 2,
       "tool": null,
       "detail": null
     },
     {
-      "run_id": "c21dfb63b23c4b2f940d16d6feb260c0",
+      "run_id": "c6f56b220b234b128ddc8b7d90bd7437",
       "name": "model.responded",
-      "elapsed_ms": 141.632080078125,
+      "elapsed_ms": 157.27782249450684,
       "step": 2,
       "tool": null,
       "detail": null
     },
     {
-      "run_id": "c21dfb63b23c4b2f940d16d6feb260c0",
+      "run_id": "c6f56b220b234b128ddc8b7d90bd7437",
       "name": "run.checkpointed",
-      "elapsed_ms": 141.63494110107422,
+      "elapsed_ms": 157.28187561035156,
       "step": 2,
       "tool": null,
       "detail": "model"
     },
     {
-      "run_id": "c21dfb63b23c4b2f940d16d6feb260c0",
-      "name": "tool.started",
-      "elapsed_ms": 142.39907264709473,
+      "run_id": "c6f56b220b234b128ddc8b7d90bd7437",
+      "name": "approval.requested",
+      "elapsed_ms": 158.72788429260254,
       "step": 2,
       "tool": "create_followup",
       "detail": null
     },
     {
-      "run_id": "c21dfb63b23c4b2f940d16d6feb260c0",
+      "run_id": "c6f56b220b234b128ddc8b7d90bd7437",
+      "name": "approval.granted",
+      "elapsed_ms": 159.1038703918457,
+      "step": 2,
+      "tool": "create_followup",
+      "detail": null
+    },
+    {
+      "run_id": "c6f56b220b234b128ddc8b7d90bd7437",
+      "name": "tool.started",
+      "elapsed_ms": 159.39712524414062,
+      "step": 2,
+      "tool": "create_followup",
+      "detail": null
+    },
+    {
+      "run_id": "c6f56b220b234b128ddc8b7d90bd7437",
       "name": "run.recovered",
-      "elapsed_ms": 180.2361011505127,
+      "elapsed_ms": 220.28303146362305,
       "step": 0,
       "tool": null,
       "detail": null
     },
     {
-      "run_id": "c21dfb63b23c4b2f940d16d6feb260c0",
+      "run_id": "c6f56b220b234b128ddc8b7d90bd7437",
       "name": "tool.retried",
-      "elapsed_ms": 180.96399307250977,
+      "elapsed_ms": 220.83497047424316,
       "step": 2,
       "tool": "create_followup",
       "detail": null
     },
     {
-      "run_id": "c21dfb63b23c4b2f940d16d6feb260c0",
+      "run_id": "c6f56b220b234b128ddc8b7d90bd7437",
+      "name": "approval.requested",
+      "elapsed_ms": 221.14300727844238,
+      "step": 2,
+      "tool": "create_followup",
+      "detail": null
+    },
+    {
+      "run_id": "c6f56b220b234b128ddc8b7d90bd7437",
+      "name": "approval.granted",
+      "elapsed_ms": 221.40192985534668,
+      "step": 2,
+      "tool": "create_followup",
+      "detail": null
+    },
+    {
+      "run_id": "c6f56b220b234b128ddc8b7d90bd7437",
       "name": "tool.started",
-      "elapsed_ms": 181.3950538635254,
+      "elapsed_ms": 221.72212600708008,
       "step": 2,
       "tool": "create_followup",
       "detail": null
     },
     {
-      "run_id": "c21dfb63b23c4b2f940d16d6feb260c0",
+      "run_id": "c6f56b220b234b128ddc8b7d90bd7437",
       "name": "tool.completed",
-      "elapsed_ms": 181.77390098571777,
+      "elapsed_ms": 222.18585014343262,
       "step": 2,
       "tool": "create_followup",
       "detail": null
     },
     {
-      "run_id": "c21dfb63b23c4b2f940d16d6feb260c0",
+      "run_id": "c6f56b220b234b128ddc8b7d90bd7437",
       "name": "run.checkpointed",
-      "elapsed_ms": 182.04021453857422,
+      "elapsed_ms": 222.68009185791016,
       "step": 2,
       "tool": "create_followup",
       "detail": "tool"
     },
     {
-      "run_id": "c21dfb63b23c4b2f940d16d6feb260c0",
+      "run_id": "c6f56b220b234b128ddc8b7d90bd7437",
       "name": "model.requested",
-      "elapsed_ms": 182.5098991394043,
+      "elapsed_ms": 224.02596473693848,
       "step": 3,
       "tool": null,
       "detail": null
     },
     {
-      "run_id": "c21dfb63b23c4b2f940d16d6feb260c0",
+      "run_id": "c6f56b220b234b128ddc8b7d90bd7437",
       "name": "model.responded",
-      "elapsed_ms": 182.83987045288086,
+      "elapsed_ms": 224.75194931030273,
       "step": 3,
       "tool": null,
       "detail": null
     },
     {
-      "run_id": "c21dfb63b23c4b2f940d16d6feb260c0",
+      "run_id": "c6f56b220b234b128ddc8b7d90bd7437",
       "name": "run.completed",
-      "elapsed_ms": 182.84106254577637,
+      "elapsed_ms": 224.75481033325195,
       "step": 3,
       "tool": null,
       "detail": null
     }
   ],
-  "initial_run_id": "c21dfb63b23c4b2f940d16d6feb260c0",
+  "initial_run_id": "c6f56b220b234b128ddc8b7d90bd7437",
   "status_at_crash": "running",
   "crash_point": "after-action",
   "followups_at_crash": 1,

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "DEMO-42",
+    "account": "Birch Books",
+    "account_id": "sample-birch",
+    "subject": "Broken shipment link",
+    "request": "The shipment link in my order confirmation opens an error page.",
+    "followup": "Check the shipment and send a corrected tracking link."
+  },
+  {
+    "id": "DEMO-57",
+    "account": "Juniper Studio",
+    "account_id": "sample-juniper",
+    "subject": "Missing invoice",
+    "request": "Our billing contact cannot find the invoice for the latest renewal.",
+    "followup": "Find the renewal invoice and confirm the billing contact."
+  },
+  {
+    "id": "DEMO-83",
+    "account": "Cedar Supply",
+    "account_id": "sample-cedar",
+    "subject": "Delivery address correction",
+    "request": "We entered the wrong delivery address on an order that has not shipped.",
+    "followup": "Check whether the delivery address can still be corrected."
+  }
+]

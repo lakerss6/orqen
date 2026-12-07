@@ -45,7 +45,8 @@ def test_worker_recovers_after_sigkill(crash_point, initial_count):
         assert recorded["output"] == run["output"]
 
 
-def test_a_second_process_cannot_advance_a_claimed_run(tmp_path):
+def test_a_second_process_cannot_advance_a_claimed_run(tmp_path, monkeypatch):
+    monkeypatch.syspath_prepend(str(ROOT / "examples"))
     demo = run_path(str(EXAMPLE))
     runner = demo["build_runner"](tmp_path)
     run_id = runner.create(demo["TICKET"])

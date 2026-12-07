@@ -25,6 +25,8 @@ const explanations: Record<string, string> = {
   "run.checkpointed": "The worker commits the current state so a replacement can continue from this point.",
   "tool.started": "The worker checks permissions and arguments before calling the Python tool.",
   "tool.completed": "The Python function returned. The checkpoint event records when its result is durable.",
+  "approval.requested": "The worker asks the application’s policy to review the follow-up request.",
+  "approval.granted": "The demo policy authorizes this synthetic follow-up.",
   "run.recovered": "A replacement worker acquires the run and reloads its last checkpoint after SIGKILL.",
   "tool.retried": "The result was missing from the journal. The replacement worker passes the same invocation key to the destination.",
   "run.completed": "The final response and completion status are committed together.",
@@ -41,7 +43,7 @@ export function RecoveryWalkthrough() {
         <div className="section-intro">
           <p className="eyebrow">DURABLE EXECUTION</p>
           <h2>Kill the worker. Keep the run.</h2>
-          <p>A sample support agent looks up an account and writes a follow-up. We stop its worker after the write, then resume from SQLite with the same run ID.</p>
+          <p>In this recording, the same support workflow uses a local SQLite worker. We stop it after the approved write, then resume with the same run ID.</p>
         </div>
         <div className="recovery-panel">
           <div className="recovery-source">
