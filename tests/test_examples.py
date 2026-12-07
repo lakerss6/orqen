@@ -9,7 +9,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 
 
-@pytest.mark.parametrize("name", ["quickstart", "local_tools"])
+@pytest.mark.parametrize("name", ["quickstart", "local_tools", "sqlite_session"])
 def test_site_examples_match_actual_sdk_output(name):
     captured = json.loads((ROOT / "web/app/examples.json").read_text())[name]
     path = ROOT / "examples" / f"{name}.py"
