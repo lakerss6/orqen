@@ -4,7 +4,7 @@
 
 Orqen is an open-source Python SDK for building agents with bounded model and tool execution. The SDK runs inside your application and exposes provider, tool, and session interfaces. The Next.js site provides a quickstart, a browser calculator running the SDK, captured execution traces, and a research library at `/research/`.
 
-![Orqen walkthrough showing worker recovery, live tool permissions, Python examples, and the research library](docs/assets/orqen-walkthrough.gif)
+![Mouse walkthrough of Orqen. Open the playground, run the calculator with and without tool permission, inspect the recovery trace, switch code examples, and open the research library.](docs/assets/orqen-walkthrough.gif)
 
 ## Install and run
 
